@@ -6,28 +6,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Frontmatters is a CLI tool for managing YAML frontmatter in markdown files. It provides AI-powered description generation via OpenRouter, directory tree visualization with frontmatter metadata, and multi-agent organizational analysis using the Agno framework.
 
-## Common Commands
-
-```bash
-# Install dependencies
-uv sync
-
-# Run tests
-uv run python -m pytest
-
-# Run single test file
-uv run python -m pytest tests/test_add_description.py
-
-# Type checking
-uv run mypy frontmatters
-
-# Linting
-uv run ruff check frontmatters
-
-# Format code
-uv run black frontmatters
-```
-
 ## CLI Usage
 
 ```bash
@@ -54,6 +32,7 @@ python -m frontmatters organize analyze tree.json --agents
 ### Entry Points
 
 Three entry points defined in `pyproject.toml`:
+
 - `frontmatters` - Standard CLI (`frontmatters/main.py`)
 - `frontmatters-hybrid` - Dual CLI/MCP server mode (`frontmatters/hybrid.py`)
 - `frontmatters-mcp` - MCP server only (`frontmatters/mcp_server.py`)
@@ -63,6 +42,7 @@ Three entry points defined in `pyproject.toml`:
 **`frontmatters/core/processor.py`** - `FrontmatterProcessor` class handles all frontmatter operations (read, write, update). Includes custom `Post` class and format detection for YAML/JSON/TOML frontmatter.
 
 **`frontmatters/commands/`** - Typer-based CLI subcommands:
+
 - `add_description.py` - AI description generation via OpenRouter API
 - `tree.py` - Directory tree with frontmatter visualization
 - `filter.py` - Query files by frontmatter fields/tags
